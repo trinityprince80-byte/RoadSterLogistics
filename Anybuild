@@ -11,7 +11,7 @@ config = laravel_config(
     php_version = "8.4",
     php_public_dir = "public",
     commands = {
-        "start": "php artisan package:discover --ansi && php artisan migrate --force && php artisan db:seed --force && php -S 0.0.0.0:8080 -t public",
+        "start": "bash -c 'php artisan package:discover --ansi && php artisan migrate --force && php artisan db:seed --force && exec php -S 0.0.0.0:8080 -t public'",
         "after_deploy": "php artisan migrate --force",
     },
 )

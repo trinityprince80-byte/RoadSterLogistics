@@ -47,7 +47,7 @@ php artisan migrate --force
 
 For Wasmer's managed database, the app uses `DB_NAME` first and falls back to Laravel's `DB_DATABASE` for local setups.
 
-The startup command also migrates and runs the repeat-safe demo seeder before starting the app on port 8080.
+The startup command runs package discovery, migrations, and the repeat-safe demo seeder before starting the app on port 8080.
 
 ## Demo credentials
 
