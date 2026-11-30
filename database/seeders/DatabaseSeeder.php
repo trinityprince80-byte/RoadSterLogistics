@@ -58,14 +58,15 @@ class DatabaseSeeder extends Seeder
             'Toyota'=>['Land Cruiser Prado','Hilux','Harrier','Corolla Fielder','Allion','Premio','Noah','Vitz','RAV4'],
             'Subaru'=>['Forester','Outback','XV'],'Nissan'=>['X-Trail','Note','Serena'],'Mazda'=>['CX-5','Demio','Axela'],'Honda'=>['Fit','Vezel','CR-V'],'Mitsubishi'=>['Pajero','Outlander','Canter'],
         ];
+        $catalogPhotos = config('vehicle_photos', []);
         $statuses=['available','available','available','available','reserved','sold','shipping','delivered'];
-        $dir = storage_path('app/public/vehicles'); if (!File::isDirectory($dir)) File::makeDirectory($dir,true);
+        $dir = storage_path('app/public/vehicles'); if (!File::isDirectory($dir)) File::makeDirectory($dir,0755,true);
         $vehicleId=1;
         foreach ($models as $make=>$makeModels) {
             foreach ($makeModels as $model) {
                 for ($n=1;$n<=3 && $vehicleId<=40;$n++,$vehicleId++) {
                     $year=rand(2008,2022); $price=rand(2500,38000);
-                    $vehicle=Vehicle::create(['stock_code'=>sprintf('RS-%04d',$vehicleId),'chassis_number'=>sprintf('%s%06d',substr(str_replace(' ','',$make),0,2),100000+$vehicleId),'make'=>$make,'model'=>$model,'year'=>$year,'price_usd'=>$price,'mileage_km'=>rand(28000,145000),'transmission'=>rand(0,1)?'Automatic':'Manual','fuel_type'=>rand(0,1)?'Petrol':'Hybrid','drive_type'=>rand(0,1)?'2WD':'4WD','body_style'=>str_contains($model,'Hilux')||str_contains($model,'Canter')?'Pickup':'SUV','engine_cc'=>rand(1500,3500),'color'=>['White','Black','Silver','Blue','Pearl White'][rand(0,4)],'grade'=>['A','B','R','S'][rand(0,3)],'auction_notes'=>'Clean auction grade with documented service history and minor cosmetic wear.','inspection_sheet_path'=>null,'port_of_origin'=>['Yokohama','Nagoya','Osaka','Kobe'][rand(0,3)],'status'=>$statuses[rand(0,count($statuses)-1)],'is_featured'=>in_array($vehicleId,$featuredVehicleIds,true)]);
+                    $vehicle=Vehicle::create(['stock_code'=>sprintf('RS-%04d',$vehicleId),'chassis_number'=>sprintf('%s%06d',substr(str_replace(' ','',$make),0,2),100000+$vehicleId),'make'=>$make,'model'=>$model,'year'=>$year,'price_usd'=>$price,'mileage_km'=>rand(28000,145000),'transmission'=>rand(0,1)?'Automatic':'Manual','fuel_type'=>rand(0,1)?'Petrol':'Hybrid','drive_type'=>rand(0,1)?'2WD':'4WD','body_style'=>str_contains($model,'Hilux')||str_contains($model,'Canter')?'Pickup':'SUV','engine_cc'=>rand(1500,3500),'color'=>['White','Black','Silver','Blue','Pearl White'][rand(0,4)],'grade'=>['A','B','R','S'][rand(0,3)],'auction_notes'=>'Clean auction grade with documented service history and minor cosmetic wear.','inspection_sheet_path'=>null,'port_of_origin'=>['Yokohama','Nagoya','Osaka','Kobe'][rand(0,3)],'status'=>$statuses[rand(0,count($statuses)-1)],'is_featured'=>false]);
                     $photo = $catalogPhotos[$make][$model] ?? null;
                     if ($photo) {
                         VehicleImage::create(['vehicle_id'=>$vehicle->id,'path'=>'images/vehicles/'.$photo,'sort_order'=>1,'is_primary'=>true]);
