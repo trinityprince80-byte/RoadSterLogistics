@@ -101,6 +101,18 @@ class RoadSterTest extends TestCase
         }
     }
 
+    public function test_inventory_image_management_uses_a_route_outside_the_public_images_directory(): void
+    {
+        $inventoryManager=User::factory()->create(['role'=>'inventory_manager']);
+
+        $this->actingAs($inventoryManager)
+            ->get(route('images'))
+            ->assertOk()
+            ->assertSee('Vehicle images');
+
+        $this->assertSame('/inventory/images',parse_url(route('images'),PHP_URL_PATH));
+    }
+
     public function test_expired_hold_is_cancelled_and_vehicle_released(): void
     {
         $buyer=User::factory()->create(['role'=>'buyer']);
@@ -118,7 +130,7 @@ class RoadSterTest extends TestCase
         Setting::create(['usd_to_ugx'=>3700,'hold_hours'=>48,'company_name'=>'RoadSter','company_address'=>'Kampala','company_phone'=>'+256700','company_email'=>'test@roadster.com','whatsapp'=>'+256700','bank_details'=>'Demo']);
         $routes=[
             'super_admin'=>['/dashboard','/vehicles','/admin/settings','/finance/payments','/shipments','/inquiries','/admin/users','/admin/audit'],
-            'inventory_manager'=>['/dashboard','/vehicles','/bulk-import','/images'],
+            'inventory_manager'=>['/dashboard','/vehicles','/bulk-import','/inventory/images'],
             'sales'=>['/dashboard','/inquiries','/orders','/buyers'],
             'finance'=>['/dashboard','/finance/payments','/finance/invoices','/finance/orders'],
             'logistics'=>['/dashboard','/shipments','/documents','/orders'],

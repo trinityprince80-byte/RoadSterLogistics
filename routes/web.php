@@ -66,7 +66,7 @@ Route::middleware('auth')->group(function(){
         Route::get('/bulk-import',[AdminController::class,'bulk'])->name('bulk');
         Route::post('/bulk-import',[AdminController::class,'bulkImport'])->name('bulk.import');
         Route::get('/bulk-import/sample',fn()=>response("stock_code,chassis_number,make,model,year,price_usd,mileage_km,transmission,fuel_type,drive_type,body_style,engine_cc,color,grade,port_of_origin\nRS-DEMO,DEMO-123,Toyota,Prado,2020,18500,65000,Automatic,Petrol,4WD,SUV,2700,Black,A,Yokohama",200,['Content-Type'=>'text/csv','Content-Disposition'=>'attachment; filename=vehicles-template.csv']))->name('bulk.sample');
-        Route::get('/images',fn()=>view('vehicles.images',['vehicles'=>\App\Models\Vehicle::with('images')->latest()->paginate(12)]))->name('images');
+        Route::get('/inventory/images',fn()=>view('vehicles.images',['vehicles'=>\App\Models\Vehicle::with('images')->latest()->paginate(12)]))->name('images');
         Route::post('/images/bulk',[AdminController::class,'bulkImages'])->name('images.bulk');
     });
 
