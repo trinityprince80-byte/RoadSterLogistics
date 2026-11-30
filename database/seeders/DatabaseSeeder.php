@@ -7,6 +7,7 @@ use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
 
 class DatabaseSeeder extends Seeder
@@ -17,6 +18,17 @@ class DatabaseSeeder extends Seeder
      * Seed the application's database.
      */
     public function run(): void
+    {
+        DB::transaction(function (): void {
+            if (Setting::query()->exists()) {
+                return;
+            }
+
+            $this->seedDemoData();
+        });
+    }
+
+    private function seedDemoData(): void
     {
         Setting::create(['usd_to_ugx'=>3700,'hold_hours'=>48,'company_name'=>'RoadSter Logistics','company_address'=>'Plot 12 Kampala Road, Kampala, Uganda','company_phone'=>'+256 700 000 000','company_email'=>'hello@roadsterlogistics.com','whatsapp'=>'+256700000000','bank_details'=>"Bank: KCB Bank Uganda\nAccount: 1234567890\nBranch: Kampala Road"]);
         $staff = [

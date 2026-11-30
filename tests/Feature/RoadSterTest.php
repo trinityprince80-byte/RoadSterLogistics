@@ -20,6 +20,27 @@ class RoadSterTest extends TestCase
         $this->post('/login',['email'=>'buyer@test.com','password'=>'password123'])->assertRedirect('/dashboard');
     }
 
+    public function test_database_seeder_does_not_duplicate_demo_data_when_repeated(): void
+    {
+        $this->seed(\Database\Seeders\DatabaseSeeder::class);
+
+        $counts=[
+            Setting::count(),
+            User::count(),
+            Vehicle::count(),
+            Order::count(),
+        ];
+
+        $this->seed(\Database\Seeders\DatabaseSeeder::class);
+
+        $this->assertSame($counts,[
+            Setting::count(),
+            User::count(),
+            Vehicle::count(),
+            Order::count(),
+        ]);
+    }
+
     public function test_buyer_cannot_open_another_order_and_sales_cannot_open_finance_queue(): void
     {
         $buyer=User::factory()->create(['role'=>'buyer','phone'=>'+256700000111']);
