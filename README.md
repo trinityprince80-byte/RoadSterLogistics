@@ -45,6 +45,8 @@ The root `Anybuild` configuration uses Wasmer's Laravel provider, PHP 8.4, and `
 php artisan migrate --force
 ```
 
+For Wasmer's managed database, the app uses `DB_NAME` first and falls back to Laravel's `DB_DATABASE` for local setups.
+
 The startup command also migrates and runs the repeat-safe demo seeder before starting the app on port 8080.
 
 ## Demo credentials
