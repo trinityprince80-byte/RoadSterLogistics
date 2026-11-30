@@ -37,6 +37,16 @@ php artisan serve
 
 Open `http://127.0.0.1:8000`.
 
+## Wasmer deployment
+
+Use the Laravel framework preset, `npm run build` as the build command, and this start command in Wasmer's Build & Deployment settings:
+
+```bash
+php artisan package:discover --ansi && php artisan migrate --force && php artisan db:seed --force && php -S 0.0.0.0:8080 -t public
+```
+
+This runs database migrations and the repeat-safe demo seeder before starting the app on port 8080.
+
 ## Demo credentials
 
 All accounts use password `password`.
