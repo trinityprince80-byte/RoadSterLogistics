@@ -8,7 +8,7 @@ config = laravel_config(
     php_framework = "laravel",
     composer_enable = True,
     composer_build_script = "post-update-cmd",
-    php_version = "8.3.29",
+    php_version = "8.4",
     php_public_dir = "public",
     commands = {
         "start": "php artisan package:discover --ansi && php artisan migrate --force && php artisan db:seed --force && php -S 0.0.0.0:8080 -t public",

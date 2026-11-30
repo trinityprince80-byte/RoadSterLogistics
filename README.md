@@ -39,7 +39,7 @@ Open `http://127.0.0.1:8000`.
 
 ## Wasmer deployment
 
-The root `Anybuild` configuration uses Wasmer's Laravel provider and `npm run build`. It preserves the configured startup command and sets the post-deploy migration to run non-interactively:
+The root `Anybuild` configuration uses Wasmer's Laravel provider, PHP 8.4, and `npm run build`. PHP 8.4 matches the locked Symfony dependencies. It preserves the configured startup command and sets the post-deploy migration to run non-interactively:
 
 ```bash
 php artisan migrate --force
