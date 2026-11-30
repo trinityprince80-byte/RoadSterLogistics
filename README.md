@@ -49,6 +49,12 @@ For Wasmer's managed database, the app uses `DB_NAME` first and falls back to La
 
 The startup command uses Bash to run package discovery, migrations, and the repeat-safe demo seeder before starting the app on port 8080.
 
+Wasmer also stores a Start command in the application's Build and Deployment settings. If it still contains the Laravel preset command, replace it with the following and save; saved settings apply only to subsequent deployments:
+
+```bash
+bash -c 'php artisan package:discover --ansi && php artisan migrate --force && php artisan db:seed --force && exec php -S 0.0.0.0:8080 -t public'
+```
+
 ## Demo credentials
 
 All accounts use password `password`.
