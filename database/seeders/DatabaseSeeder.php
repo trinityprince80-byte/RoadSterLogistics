@@ -30,7 +30,7 @@ class DatabaseSeeder extends Seeder
 
     private function seedDemoData(): void
     {
-        Setting::create(['usd_to_ugx'=>3700,'hold_hours'=>48,'company_name'=>'RoadSter Logistics','company_address'=>'Plot 12 Kampala Road, Kampala, Uganda','company_phone'=>'+256 700 000 000','company_email'=>'hello@roadsterlogistics.com','whatsapp'=>'+256700000000','bank_details'=>"Bank: KCB Bank Uganda\nAccount: 1234567890\nBranch: Kampala Road"]);
+        Setting::create(['usd_to_ugx'=>3700,'hold_hours'=>48,'company_name'=>'RoadSter Logistics','company_address'=>'Plot 12 Kampala Road, Kampala, Uganda','company_phone'=>'+256776256104','company_email'=>'hello@roadsterlogistics.com','whatsapp'=>'+256776256104','bank_details'=>"Bank: KCB Bank Uganda\nAccount: 1234567890\nBranch: Kampala Road"]);
         $staff = [
             ['super_admin','Admin Mugisha','admin@roadster.com','+256700000001','UG'],
             ['inventory_manager','Nakato Sarah','inventory@roadster.com','+256700000002','UG'],

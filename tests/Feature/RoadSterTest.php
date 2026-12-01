@@ -20,6 +20,29 @@ class RoadSterTest extends TestCase
         $this->post('/login',['email'=>'buyer@test.com','password'=>'password123'])->assertRedirect('/dashboard');
     }
 
+    public function test_contact_page_uses_the_updated_phone_number(): void
+    {
+        $this->get('/contact')
+            ->assertOk()
+            ->assertSee('+256776256104')
+            ->assertSee('tel:+256776256104', false)
+            ->assertSee('https://wa.me/256776256104', false);
+    }
+
+    public function test_contact_number_migration_updates_only_the_old_seeded_values(): void
+    {
+        $seeded=Setting::create(['company_phone'=>'+256 700 000 000','whatsapp'=>'+256700000000']);
+        $custom=Setting::create(['company_phone'=>'+256712345678','whatsapp'=>'+256712345678']);
+        $migration=require database_path('migrations/2026_12_01_000000_update_seeded_company_contact_number.php');
+
+        $migration->up();
+
+        $this->assertSame('+256776256104',$seeded->fresh()->company_phone);
+        $this->assertSame('+256776256104',$seeded->fresh()->whatsapp);
+        $this->assertSame('+256712345678',$custom->fresh()->company_phone);
+        $this->assertSame('+256712345678',$custom->fresh()->whatsapp);
+    }
+
     public function test_database_seeder_does_not_duplicate_demo_data_when_repeated(): void
     {
         $this->seed(\Database\Seeders\DatabaseSeeder::class);
